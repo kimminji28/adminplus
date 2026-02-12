@@ -1,0 +1,113 @@
+/* 기본 스타일 초기화 */
+* {
+  box-sizing: border-box;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+fieldset {
+  border: none;
+  font-size: 30px;
+  text-align: center;
+}
+
+body {
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* 폼 컨테이너 스타일 */
+#product {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 400px; /* 이미지의 폭에 맞춤 */
+}
+
+/* 캡션 스타일 (제목) */
+caption {
+  font-size: 24px;
+  font-weight: bold;
+  display: block;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* 목록 스타일 초기화 */
+#product ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 각 입력 항목 스타일 */
+#product li {
+  margin-bottom: 20px;
+}
+
+/* 라벨 스타일 */
+#product label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 14px;
+}
+
+/* 입력 필드 스타일 */
+#product input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333;
+}
+
+#product input[type="text"]:focus {
+  outline: none;
+  border-color: #aaa;
+}
+
+/* 버튼 스타일 */
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+/* 등록완료 버튼 (이미지의 빨간색) */
+button[type="submit"] {
+  background-color: #ff5a5f;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #e04a4e;
+}
+
+button a {
+  text-decoration: none;
+  color: white;
+}
+
+/* 등록취소 버튼 (이미지의 어두운 회색) */
+button[type="reset"] {
+  background-color: #484848;
+  color: white;
+}
+
+button[type="reset"]:hover {
+  background-color: #333;
+}

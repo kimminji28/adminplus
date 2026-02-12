@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>상품목록</title>
+    <link rel="stylesheet" href="product.css" />
+  </head>
+  <body>
+    <form action="#" id="product" name="product" method="post">
+      <fieldset>
+        <caption>
+          상품등록
+        </caption>
+      </fieldset>
+      <ul>
+        <li>
+          <label for="SNumb">상품넘버</label>
+          <input
+            type="text"
+            id="SNumb"
+            name="SNumb"
+            placeholder="상품넘버를 입력하세요."
+          />
+        </li>
+        <li>
+          <label for="PN">상품명</label>
+          <input
+            type="text"
+            id="PN"
+            name="PN"
+            placeholder="상품명을 입력하세요."
+          />
+        </li>
+
+        <li>
+          <label for="PRICE">가격</label>
+          <input
+            type="text"
+            id="PRICE"
+            name="PRICE"
+            placeholder="가격을 입력하세요."
+          />
+        </li>
+        <li>
+          <label for="KCAL">칼로리</label>
+          <input
+            type="text"
+            id="KCAL"
+            name="KCAL"
+            placeholder="칼로리를 입력하세요."
+          />
+        </li>
+        <li>
+          <label for="DOM">제조일</label>
+          <input
+            type="date"
+            id="DOM"
+            name="DOM"
+            placeholder="제조일을 입력하세요."
+          />
+        </li>
+        <li>
+          <label for="PD">상품설명</label>
+          <input
+            type="text"
+            id="PD"
+            name="PD"
+            placeholder="상품설명을 입력하세요."
+          />
+        </li>
+        <li>
+          <label for="MF">제조사</label>
+          <input type="" id="MF" name="MF" placeholder="제조사를 입력하세요." />
+        </li>
+      </ul>
+      <button type="submit" id="ok"><a href="main.html">등록완료</a></button>
+      <button type="reset" id="no">등록수정</button>
+    </form>
+    <script src="product.js"></script>
+  </body>
+</html>
