@@ -2,7 +2,7 @@ const removeS_PRODUCT = (e) => {
   const tr = e.target.parentElement.parentElement;
   const SPRODUCT_NO = tr.children[0].innerText;
 
-  fetch("http://localhost:3000/S_PRODUCT_delete/" + SPRODUCT_NO)
+  fetch("http://192.168.0.41:3000/S_PRODUCT_delete/" + SPRODUCT_NO)
     .then((resp) => resp.json())
     .then((data) => {
       console.log(data);
@@ -51,7 +51,7 @@ function makeRow(ele = {}) {
 document.querySelectorAll(".pagination a").forEach((aTag) => {
   aTag.addEventListener("click", (e) => {
     const page = aTag.innerHTML;
-    fetch("http://localhost:3000/S_PRODUCT/" + page)
+    fetch("http://192.168.0.41:3000/S_PRODUCT/" + page)
       .then((resp) => resp.json())
       .then((data) => {
         data.forEach((ele) => {

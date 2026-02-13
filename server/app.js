@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const { getConnection } = require("./db");
 const cors = require("cors");
+const oracledb = require("oracledb");
 
 app.use(cors());
 app.use(express.json());
@@ -21,44 +22,29 @@ app.get("/S_PRODUCT/:category/:page", async (req, res) => {
      WHERE kind = decode(:category, 'ALL', kind, :category)
      ORDER BY SPRODUCT_NO`,
     { category },
+    { outFormat: oracledb.OUT_FORMAT_OBJECT },
   );
-  console.log(rows);
 
   const json = JSON.stringify(rows);
-  res.send(json);
+  res.json(rows);
 });
 
-//수정.
-app.get(
-  "/S_PRODUCT_update/:SPRODUCT_NO/:SPRODUCT_NAME/:SPRODUCT_PRICE/:KCAL/:EDATE/:REVIEW",
-  async (req, res) => {
-    console.log(req.params);
-    const conn = await getConnection();
-    const result = await conn.execute(
-      `update S_PRODUCT
-        set SPRODUCT_NAME = :SPRODUCT_NAME
-            ,SPRODUCT_PRICE = :SPRODUCT_PRICE
-            ,KCAL = :KCAL
-            ,EDATE = :EDATE
-            ,REVIEW = :REVIEW
-     where SPRODUCT_NO = :SPRODUCT_NO`,
-      {
-        SPRODUCT_NO: req.params.SPRODUCT_NO,
-        SPRODUCT_NAME: req.params.SPRODUCT_NAME,
-        SPRODUCT_PRICE: req.params.SPRODUCT_PRICE,
-        KCAL: req.params.KCAL,
-        EDATE: req.params.EDATE,
-        REVIEW: req.params.REVIEW,
-      },
-      { autoCommit: true },
-    );
-    if (result.rowsAffected) {
-      res.json({ retCode: "OK" });
-    } else {
-      res.json({ retCode: "NG" });
-    }
-  },
-);
+//글삭제
+app.post("/S_PRODUCT_delete/:SNO", async (req, res) => {
+  console.log(req.params.SNO);
+  const conn = await getConnection();
+  const result = await conn.execute(
+    `DELETE FROM S_PRODUCT WHERE SPRODUCT_NO = :SNO`,
+    { SNO: req.params.SNO },
+    { autoCommit: true },
+  );
+  //정상삭제되면 ok , 삭제못하면 NG
+  if (result.rowsAffected > 0) {
+    res.json({ retCode: "OK" });
+  } else {
+    res.json({ retCode: "NG" });
+  }
+});
 
 //로그인
 app.post("/S_LOGIN", async (req, res) => {
@@ -92,20 +78,22 @@ app.post("/S_PRODUCT_insert", async (req, res) => {
     EDATE,
     SCONTENT,
     MF,
+    KIND,
   } = req.body;
 
   const conn = await getConnection();
   const result = await conn.execute(
-    `insert into S_PRODUCT (SPRODUCT_NO,
+    `INSERT INTO S_PRODUCT (SPRODUCT_NO,
     SPRODUCT_NAME,
     SPRODUCT_PRICE,
     KCAL,
     EDATE,
     SCONTENT,
-    MF)
+    MF,
+    KIND)
       values (:SPRODUCT_NO,
       :SPRODUCT_NAME, :SPRODUCT_PRICE, :KCAL, :EDATE,
-      :SCONTENT, :MF)`,
+      :SCONTENT, :MF, :KIND)`,
     {
       SPRODUCT_NO,
       SPRODUCT_NAME,
@@ -114,6 +102,7 @@ app.post("/S_PRODUCT_insert", async (req, res) => {
       EDATE,
       SCONTENT,
       MF,
+      KIND: KIND,
     },
     { autoCommit: true },
   );
@@ -129,12 +118,13 @@ app.post("/S_PRODUCT_insert", async (req, res) => {
       EDATE: EDATE,
       SCONTENT: SCONTENT,
       MF: MF,
+      KIND: KIND,
     });
   } else {
     res.json({ retCode: "NG" });
   }
 });
 
-app.listen(3000, () => {
+app.listen(3000, "0.0.0.0", () => {
   console.log("http://localhost:3000");
 });

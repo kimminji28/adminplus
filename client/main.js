@@ -1,4 +1,4 @@
-fetch("http://localhost:3000/S_PRODUCT/ALL/1")
+fetch("http://192.168.0.41:3000/S_PRODUCT/ALL/1")
   .then((resp) => resp.json())
   .then((data) => {
     console.log(data);
@@ -18,10 +18,10 @@ fetch("http://localhost:3000/S_PRODUCT/ALL/1")
 
 document.querySelectorAll("aside>ul>li").forEach((li) => {
   li.addEventListener("click", (e) => {
-    console.log(e.target.className || "ALL");
     const category = e.target.className;
+    console.log(category);
 
-    fetch(`http://localhost:3000/S_PRODUCT/${category}/1`)
+    fetch(`http://192.168.0.41:3000/S_PRODUCT/${category}/1`)
       .then((resp) => resp.json())
       .then((data) => {
         console.log(data);
@@ -47,7 +47,7 @@ document.querySelectorAll("#allp").forEach((allp) => {
     console.log(e.target.className || "ALL");
     const agoods = e.target.className || "ALL";
 
-    fetch(`http://localhost:3000/S_PRODUCT/${agoods}/1`)
+    fetch(`http://192.168.0.41:3000/S_PRODUCT/${agoods}/1`)
       .then((resp) => resp.json())
       .then((data) => {
         console.log(data);

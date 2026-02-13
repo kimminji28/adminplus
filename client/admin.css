@@ -1,0 +1,97 @@
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1{
+  text-align: center;
+  margin-left: 270px;
+}
+
+/* 헤더 스타일 (이미지 디자인 참고) */
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+}
+
+.logo a {
+    color: #e64a4a; /* 로고 포인트 컬러 */
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.user-menu a {
+    font-size: 14px;
+    margin-left: 15px;
+    color: #666;
+}
+
+/* 검색창 */
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-bar-wrapper {
+    position: relative;
+    width: 60%;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 10px 20px;
+    border: 1px solid #e64a4a;
+    border-radius: 25px;
+    outline: none;
+}
+
+.search-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* 내비게이션 */
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    border-top: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.main-nav li {
+    margin: 0 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-nav .active {
+    color: #e64a4a;
+    border-bottom: 2

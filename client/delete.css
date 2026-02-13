@@ -1,0 +1,161 @@
+/* 기본 폰트 및 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Pretendard",
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    Roboto,
+    sans-serif;
+}
+
+body {
+  background-color: #f0f2f5; /* 약간 더 부드러운 배경색 */
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+#container {
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 제목 부분 */
+figcaption {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+/* 상품 리스트 스타일 */
+#sdelete > ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* 리스트 사이 간격 */
+}
+
+/* JS에서 삽입되는 <ul> 방지 및 <li> 디자인 */
+/* 현재 JS가 <ul><li></li></ul> 형태로 넣고 있으므로 구조에 맞춤 */
+#sdelete > ul ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  border-color: #ff5a5a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 90, 90, 0.1);
+}
+
+/* 상품 이미지 */
+li img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 25px;
+  background-color: #f8f9fa;
+  border: 1px solid #eee;
+}
+
+/* 상품명 (p 태그) */
+li p {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+/* 버튼 스타일 */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  background-color: #ff5a5a;
+  color: white;
+}
+
+button:hover {
+  background-color: #e04848;
+  box-shadow: 0 4px 12px rgba(255, 90, 90, 0.3);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* 푸터 디자인 */
+footer {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  font-size: 13px;
+  color: #888;
+}
+
+#foo1,
+#foo2,
+#foo3 {
+  line-height: 2;
+}
+
+#foo1 p:first-child {
+  font-weight: bold;
+  color: #444;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+/* 반응형 처리 */
+@media (max-width: 600px) {
+  footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  li {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  li img {
+    margin: 0 0 15px 0;
+  }
+
+  li p {
+    margin-bottom: 15px;
+  }
+}

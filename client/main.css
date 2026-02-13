@@ -24,24 +24,30 @@ header {
 
 h1 {
   text-align: center;
-  color: #e63946; /* 김호두루미 브랜드 컬러 */
+  color: #e63946;
   font-size: 3rem;
   margin-top: 25px;
 }
 
-/* 상단 유틸리티 메뉴 (로그인, 마이페이지 등) */
+/* 상단 유틸리티 메뉴 수정 */
 header > ul {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-end; /* 기본은 오른쪽 정렬 */
   list-style: none;
   gap: 20px;
-  font-size: rem;
   margin-bottom: 15px;
+  align-items: center;
+}
+
+/* 첫 번째 요소(관리자전용)를 왼쪽 끝으로 밀기 */
+header > ul li:first-child {
+  margin-right: auto;
 }
 
 header > ul a {
   text-decoration: none;
   color: #666;
+  font-size: 14px;
 }
 
 /* 검색창 */
@@ -66,10 +72,12 @@ header > ul a {
   border: 2px solid #e63946;
   border-radius: 30px;
   outline: none;
+  text-align: center;
+  font-size: 15px;
 }
 
 label[for="search"] {
-  display: none; /* 스크린 리더용으로 유지, 화면에선 숨김 */
+  display: none;
 }
 
 /* 메인 네비게이션 */
@@ -106,7 +114,6 @@ nav li:hover {
 aside {
   width: 200px;
   padding-right: 20px;
-  float: left;
 }
 
 aside h3 {
@@ -132,52 +139,12 @@ aside li:hover {
   color: #e63946;
 }
 
-/* 상품 섹션 (Grid 레이아웃) */
+/* 상품 섹션 */
 section {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3열 배치 */
+  grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-}
-
-#snack {
-  background: #fff;
-  border: 1px solid #f0f0f0;
-  border-radius: 10px;
-  padding: 15px;
-  text-align: center;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-
-#snack:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-}
-
-#snack img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  margin-bottom: 15px;
-}
-
-#snack p:nth-of-type(1) {
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-#snack p:nth-of-type(2) {
-  color: #e63946;
-  font-weight: 800;
-  font-size: 1.1rem;
-}
-
-#snack p:nth-of-type(3) {
-  font-size: 0.85rem;
-  color: #ffb800; /* 별점 색상 */
-  margin-top: 5px;
 }
 
 /* 페이징 컨테이너 */
@@ -186,10 +153,8 @@ section {
   justify-content: center;
   align-items: center;
   margin: 30px 0;
-  font-family: Arial, sans-serif;
 }
 
-/* 기본 페이지 링크 스타일 */
 .pagination .page {
   display: flex;
   justify-content: center;
@@ -201,36 +166,15 @@ section {
   color: #333;
   border: 1px solid #ddd;
   border-radius: 5px;
-  transition: all 0.3s ease;
 }
 
-/* 마우스 호버 시 스타일 */
-.pagination .page:hover:not(.active) {
-  background-color: #f8f9fa;
-  border-color: #aaa;
-}
-
-/* 활성화된 페이지 스타일 */
 .pagination .page.active {
-  background-color: #dc3545; /* 이미지의 레드 컬러 */
+  background-color: #dc3545;
   color: white;
   border-color: #dc3545;
-  font-weight: bold;
 }
 
-/* 이전/다음 버튼 특수 스타일 */
-.pagination .page.prev,
-.pagination .page.next {
-  font-weight: bold;
-  color: #dc3545;
-}
-
-.pagination .page.prev:hover,
-.pagination .page.next:hover {
-  background-color: #fff5f5;
-}
-
-/* 하단 푸터 */
+/* 하단 푸터 수정 */
 footer {
   background-color: #333;
   color: #fff;
@@ -241,16 +185,10 @@ footer {
 }
 
 footer section {
-  display: block; /* 그리드 해제 */
-  margin: 0;
+  display: block;
+  flex: none;
 }
 
-footer p {
-  margin-bottom: 5px;
-  opacity: 0.8;
-}
-
-/* 반응형을 위한 간단한 처리 */
 @media (max-width: 1000px) {
   #container {
     width: 95%;

@@ -1,91 +1,121 @@
+/* 전체 화면 중앙 정렬 */
 body {
-  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  margin: 0;
-  background-color: #f4f4f4;
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
 }
 
-/* 로그인 폼 컨테이너 */
+/* 로그인 폼 박스 전체 */
 #login {
-  background-color: #ffffff;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 600px;
+  min-height: 450px; /* 세로 길이 늘리기 */
+  padding: 65px 55px; /* 위아래 여백 더 크게 */
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
   text-align: center;
-  width: 350px;
-  font-size: 20px;
 }
 
-/* 로그인 타이틀 */
-caption {
-  display: block;
-  font-size: 28px;
+/* caption 스타일 */
+#login caption {
+  font-size: 50px;
   font-weight: bold;
-  color: #d32f2f; /* 이미지의 붉은색 */
-  margin-top: 30px;
-  padding: 30px;
+  margin-bottom: 40px;
+  display: block;
 }
 
-/* 리스트 스타일 제거 */
+/* ul 기본 제거 */
 #login ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-/* 입력 필드 컨테이너 */
-#login li {
-  margin-bottom: 15px;
+/* input 영역 li */
+#login ul li {
+  margin-bottom: 25px; /* input 사이 간격 증가 */
 }
 
-/* 입력 필드 스타일 */
-input[type="text"],
-input[type="password"] {
+/* input 박스 */
+#login input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  box-sizing: border-box; /* 패딩 포함 크기 계산 */
+  height: 60px; /* input 높이 증가 */
+  font-size: 18px;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
 }
 
 /* 로그인 버튼 */
-button {
+#btn {
   width: 100%;
-  padding: 12px;
-  background-color: #d32f2f;
+  height: 65px; /* 버튼 높이 증가 */
+  margin-top: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  background-color: #d82323;
   color: white;
   border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: bold;
+  border-radius: 6px;
   cursor: pointer;
-  margin-top: 10px;
 }
 
-button:hover {
-  background-color: #b71c1c;
+/* 버튼 hover */
+#btn:hover {
+  background-color: #b91b1b;
 }
 
-/* 하단 링크 메뉴 */
+/* 아래 링크 영역 */
 #login ul:last-of-type {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
-  font-size: 12px;
+  margin-top: 35px; /* 링크 위 간격 늘리기 */
 }
 
+/* 링크 스타일 */
 #login ul:last-of-type li a {
   text-decoration: none;
-  color: #555;
+  font-size: 16px;
+  color: #333;
 }
 
 #login ul:last-of-type li a:hover {
-  text-decoration: underline;
+  color: #d82323;
+  font-weight: bold;
 }
 
-#btn a {
-  font-size: 14px;
+/* 반응형 (모바일에서 깨지지 않게) */
+@media (max-width: 768px) {
+  #login {
+    width: 90%;
+    min-height: 420px;
+    padding: 50px 35px;
+  }
+
+  #login caption {
+    font-size: 26px;
+  }
+
+  #login input {
+    height: 55px;
+    font-size: 16px;
+  }
+
+  #btn {
+    height: 60px;
+    font-size: 20px;
+  }
+
+  #login ul:last-of-type {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+  }
 }

@@ -8,7 +8,7 @@ function login() {
     LOGIN_PW: document.querySelector("#pw").value,
   };
 
-  fetch("http://localhost:3000/S_LOGIN", {
+  fetch("http://192.168.0.41:3000/S_LOGIN", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(logindata),

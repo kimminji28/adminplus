@@ -4,16 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>메인페이지</title>
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="main.css" />
   </head>
   <body>
     <div id="container">
       <h1>김호두루미</h1>
       <header>
         <ul>
+          <li><a href="admin.html" id="adminp">관리자전용</a></li>
           <li><a href="login.html">로그인</a></li>
-          <li><a href="마이페이지">마이페이지</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
           <li><a href="product.html">상품등록</a></li>
+          <li><a href="delete.html">상품목록</a></li>
         </ul>
         <form action="#" id="register" name="register" method="get">
           <ul>
@@ -39,19 +41,23 @@
           </ul>
         </nav>
       </header>
-      <aside>
-        <ul>
-          <h3>카테고리</h3>
-          <li class="K0001">과자</li>
-          <li class="K0002">초콜릿</li>
-          <li class="K0003">젤리</li>
-        </ul>
-      </aside>
+
       <div id="kfood">
-        <section>
-      </section>
-    </div>
-    <nav class="pagination">
+        <aside>
+          <h3>카테고리</h3>
+          <ul>
+            <li class="K0001">과자</li>
+            <li class="K0002">초콜릿</li>
+            <li class="K0003">젤리</li>
+            <li class="K0004">사탕</li>
+            <li class="K0005">아이스크림</li>
+            <li class="K0006">베이커리</li>
+          </ul>
+        </aside>
+        <section></section>
+      </div>
+
+      <nav class="pagination">
         <a href="#" class="page prev">&laquo;</a>
         <a href="#" class="page active">1</a>
         <a href="#" class="page">2</a>
@@ -59,10 +65,11 @@
         <a href="#" class="page">4</a>
         <a href="#" class="page next">&raquo;</a>
       </nav>
+
       <footer>
         <section id="foo1">
-          <p>(주)김호두루미</section>p>
-            <p>대표번호 : 053-123-4567</p>
+          <p>(주)김호두루미</p>
+          <p>대표번호 : 053-123-4567</p>
           <p>대표자 : 김민지</p>
         </section>
         <section id="foo2">

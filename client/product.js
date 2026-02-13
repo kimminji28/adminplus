@@ -8,12 +8,13 @@ const please = (e) => {
   const DOM = document.querySelector("#DOM").value;
   const PD = document.querySelector("#PD").value;
   const MF = document.querySelector("#MF").value;
+  const KIND = document.querySelector("#KIND").value;
   if (!SNumb || !PN || !PRICE || !KCAL || !DOM || !PD || !MF) {
     alert("값을 입력하세요");
     return;
   }
 
-  fetch("http://localhost:3000/S_PRODUCT_insert", {
+  fetch("http://192.168.0.41:3000/S_PRODUCT_insert", {
     method: "post",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -24,6 +25,7 @@ const please = (e) => {
       EDATE: DOM,
       SCONTENT: PD,
       MF,
+      KIND,
     }),
   })
     .then((resp) => resp.json())

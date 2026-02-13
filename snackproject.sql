@@ -16,6 +16,8 @@ create table S_LOGIN (
 
 insert into S_LOGIN (LOGIN_NO, LOGIN_ID, LOGIN_PW)
 values ('L0001', 'asd', 1234);
+insert into S_LOGIN (LOGIN_NO, LOGIN_ID, LOGIN_PW)
+values ('L0002', 'user', 5678);
 
 DROP TABLE KIND;
 create table KIND ( --상품종류
@@ -69,7 +71,7 @@ VALUES ('S0010', '썬칩', 1800, sysdate, 'K0001', 347, '중독적인 맛', '김
 
 UPDATE S_PRODUCT
 SET KIND = 'K0001'
-WHERE SPRODUCT_NO = 'e434';
+WHERE SPRODUCT_NO = 'S0001';
 
 ALTER table S_PRODUCT RENAME COLUMN RIVIEW to REVIEW;
 
@@ -78,9 +80,11 @@ SELECT * from S_LOGIN;
 SELECT * from KIND;
 SELECT * from S_PRODUCT;
 
+
+
 delete
 from S_PRODUCT
-where SPRODUCT_NO = '222';
+where SPRODUCT_NO = 'S0002';
 
 ALTER TABLE S_PRODUCT DROP COLUMN TEMPORARY;
 alter table S_PRODUCT add KCAL NUMBER(20);
